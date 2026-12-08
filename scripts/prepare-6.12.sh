@@ -10,7 +10,7 @@ old_board_source=30fbc1d6deba23c0e850185021e9ee42214925eb
 old_upstream=https://raw.githubusercontent.com/padavanonly/immortalwrt-mt798x-6.6
 soc=target/linux/mediatek
 board=tplink,tl-7dr7299-v1
-lan_ip="${LAN_IP:-192.168.6.1}"
+lan_ip="${LAN_IP:-192.168.123.1}"
 
 if [[ $(git rev-parse HEAD) != "$base" ]]; then
   echo "Run this script from the pinned 25.12 Wi-Fi 7 source tree ($base)" >&2
