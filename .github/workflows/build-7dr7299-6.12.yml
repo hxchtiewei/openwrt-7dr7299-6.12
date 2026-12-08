@@ -6,7 +6,7 @@ on:
       lan_ip:
         description: '默认后台管理 IP'
         required: false
-        default: '192.168.6.1'
+        default: '192.168.123.1'
       release_tag:
         description: 'Release 标签（仅在 publish_release 为 true 时使用）'
         required: false
@@ -67,7 +67,7 @@ jobs:
       - name: Apply recipes (feeds, board port, packages, default IP)
         working-directory: openwrt-6.12
         env:
-          LAN_IP: ${{ inputs.lan_ip || '192.168.6.1' }}
+          LAN_IP: ${{ inputs.lan_ip || '192.168.123.1' }}
         run: |
           bash ../firmware-7dr7299/scripts/diy-part1.sh
           ./scripts/feeds update -a || ./scripts/feeds update -a
@@ -95,9 +95,9 @@ jobs:
         run: |
           bash ../firmware-7dr7299/scripts/verify-firmware.sh 6.12
           uci_defaults=files/etc/uci-defaults/99-7dr7299-settings
-          grep -q "ipaddr='${{ inputs.lan_ip || '192.168.6.1' }}/24'" "$uci_defaults"
+          grep -q "ipaddr='${{ inputs.lan_ip || '192.168.123.1' }}/24'" "$uci_defaults"
           grep -q 'CONFIG_PACKAGE_kmod-dummy=y' .config
-          echo "Verification passed: LAN=${{ inputs.lan_ip || '192.168.6.1' }}, kmod-dummy selected"
+          echo "Verification passed: LAN=${{ inputs.lan_ip || '192.168.123.1' }}, kmod-dummy selected"
 
       - name: Organize output firmware
         id: organize
@@ -124,10 +124,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.organize.outputs.tag }}
-          name: "TL-7DR7299 6.12 精简版 (kmod-dummy, ${{ inputs.lan_ip || '192.168.6.1' }})"
+          name: "TL-7DR7299 6.12 精简版 (kmod-dummy, ${{ inputs.lan_ip || '192.168.123.1' }})"
           body: |
             - 内核：Linux 6.12，ImmortalWrt 25.12-SNAPSHOT 底座，MT7992 闭源 Wi-Fi
-            - 默认后台：`http://${{ inputs.lan_ip || '192.168.6.1' }}`（root，空密码）
+            - 默认后台：`http://${{ inputs.lan_ip || '192.168.123.1' }}`（root，空密码）
             - 已移除：PassWall/Xray、SmartDNS、DDNS-Go、UPnP、DiskMan、Samba4
             - 保留依赖：dnsmasq-full、kmod-nft-tproxy/socket、kmod-tun、USB/文件系统等
             - 已编译进：kmod-dummy（Dummy 网络设备）
