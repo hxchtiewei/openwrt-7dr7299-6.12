@@ -39,7 +39,7 @@ exit 0
 EOF
 chmod +x files/etc/uci-defaults/99-custom-settings
 
-echo "Configured default LAN IP: ${LAN_IP}, Hostname: DIOsOpenwrt, DHCP start: 20"
+echo "Configured default LAN IP: ${LAN_IP}, Hostname: DIY-Openwrt, DHCP start: 20"
 if [ -f package/base-files/files/bin/config_generate ]; then
   sed -i "s/192\.168\.[0-9]\+\.1/${LAN_IP}/g" package/base-files/files/bin/config_generate
 fi
