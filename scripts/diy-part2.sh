@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LAN_IP="${1:-10.0.1.1}"
+LAN_IP="${1:-192.168.123.1}"
 
-# 1. 修改默认后台 IP 为 10.0.1.1
+# 1. 修改默认后台 IP 为 192.168.123.1
 if [ -f package/base-files/files/bin/config_generate ]; then
   sed -i "s/192\.168\.[0-9]\+\.1/${LAN_IP}/g" package/base-files/files/bin/config_generate
 fi
@@ -13,7 +13,7 @@ mkdir -p files/etc/uci-defaults
 cat << 'EOF' > files/etc/uci-defaults/99-custom-settings
 #!/bin/sh
 
-uci set system.@system[0].hostname='DIOsOpenwrt'
+uci set system.@system[0].hostname='DIY-Openwrt'
 uci set system.@system[0].zonename='Asia/Shanghai'
 uci set system.@system[0].timezone='CST-8'
 uci commit system
