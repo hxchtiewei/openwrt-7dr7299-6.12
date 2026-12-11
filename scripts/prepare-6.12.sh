@@ -103,8 +103,8 @@ echo "Default LAN IP configured as ${lan_ip}"
 
 # The public 25.12 distribution feeds use APK. This build ships IPK
 # for selected user-installed packages and uses no foreign binary feeds.
-install -d files/etc/opkg
-printf '%s\n' '# Install compatible IPK packages individually.' > files/etc/opkg/distfeeds.conf
+# install -d files/etc/opkg
+# printf '%s\n' '# Install compatible IPK packages individually.' > files/etc/opkg/distfeeds.conf
 
 # Keep the upstream radio profile options together with the shared app selection.
 profile=defconfig/low-mem-512m/mt7988-mt7992-be7200.config
