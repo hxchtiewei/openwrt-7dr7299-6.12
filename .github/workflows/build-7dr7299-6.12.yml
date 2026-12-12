@@ -8,7 +8,7 @@ on:
         required: false
         default: '192.168.123.1'
       release_tag:
-        description: 'Release 标签（留空则自动使用 6.12-kmod-dummy-YYYYMMDD）'
+        description: 'Release 标签（留空则自动使用 6.12-YYYYMMDD）'
         required: false
         default: ''
       publish_release:
@@ -111,7 +111,7 @@ jobs:
           ls -lh "$GITHUB_WORKSPACE/release_files/"
           tag="${{ inputs.release_tag }}"
           if [ -z "$tag" ]; then
-            tag="6.12-kmod-dummy-$(date +%Y%m%d)"
+            tag="6.12-$(date +%Y%m%d)"
           fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           echo "Resolved release tag: $tag"
