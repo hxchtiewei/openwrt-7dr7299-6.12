@@ -130,7 +130,7 @@ jobs:
         with:
           tag_name: ${{ steps.organize.outputs.tag }}
           overwrite_files: false
-          name: "TL-7DR7299 6.12 精简版 (kmod-dummy, ${{ inputs.lan_ip || '192.168.123.1' }})"
+          name: "TL-7DR7299 6.12 精简版 (${{ inputs.lan_ip || '192.168.123.1' }})"
           body: |
             - 内核：Linux 6.12，ImmortalWrt 25.12-SNAPSHOT 底座，MT7992 闭源 Wi-Fi
             - 默认后台：`http://${{ inputs.lan_ip || '192.168.123.1' }}`（root，空密码）
