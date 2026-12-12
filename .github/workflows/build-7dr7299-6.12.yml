@@ -8,9 +8,9 @@ on:
         required: false
         default: '192.168.123.1'
       release_tag:
-        description: 'Release 标签（仅在 publish_release 为 true 时使用）'
+        description: 'Release 标签（留空则自动使用 6.12-kmod-dummy-YYYYMMDD）'
         required: false
-        default: '6.12-kmod-dummy-clean-19216861'
+        default: ''
       publish_release:
         description: '是否同时发布公开 Release'
         required: false
@@ -109,7 +109,12 @@ jobs:
                -o -name 'sha256sums' -o -name 'config.buildinfo' \) \
             -exec cp -v {} "$GITHUB_WORKSPACE/release_files/" \;
           ls -lh "$GITHUB_WORKSPACE/release_files/"
-          echo "tag=${{ inputs.release_tag || '6.12-kmod-dummy-clean-19216861' }}" >> "$GITHUB_OUTPUT"
+          tag="${{ inputs.release_tag }}"
+          if [ -z "$tag" ]; then
+            tag="6.12-kmod-dummy-$(date +%Y%m%d)"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "Resolved release tag: $tag"
 
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v4
@@ -124,6 +129,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.organize.outputs.tag }}
+          overwrite_files: false
           name: "TL-7DR7299 6.12 精简版 (kmod-dummy, ${{ inputs.lan_ip || '192.168.123.1' }})"
           body: |
             - 内核：Linux 6.12，ImmortalWrt 25.12-SNAPSHOT 底座，MT7992 闭源 Wi-Fi
