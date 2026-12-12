@@ -8,7 +8,7 @@ device=tplink_tl-7dr7299-v1
 version=${1:-6.6}
 required=(kmod-mt_wifi7 kmod-mt_hwifi kmod-mt7992 kmod-tun
   luci-theme-vantage luci-app-vantage luci-i18n-vantage-zh-cn
-  luci-app-crontab-wizard)
+  luci-app-crontab-wizard kmod-dummy)
 forbidden='easytier|easytier-noweb|luci-app-easytier|luci-i18n-easytier[^ ]*'
 
 case "$version" in
