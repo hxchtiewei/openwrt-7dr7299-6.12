@@ -16,7 +16,7 @@ case "$version" in
   6.12)
     subtarget=filogic
     required+=(kmod-dsa-rtl837x kmod-phy-rtl8261d kmod-sfp fitblk mtwifi-cfg-ucode wifi-profile kmod-dummy)
-    forbidden='kmod-mt7996e|kmod-mt7992-firmware|kmod-switch-rtl837x|swconfig|apk[^ ]*|dockerd|docker|docker-compose|luci-app-dockerman'
+    forbidden='kmod-mt7996e|kmod-mt7992-firmware|kmod-switch-rtl837x|swconfig|dockerd|docker|docker-compose|luci-app-dockerman'
     # 用户要求移除的插件（依赖类包如 dnsmasq-full / kmod-nft-tproxy / kmod-tun 不在禁用列表）
     # forbidden+='|luci-app-passwall|luci-i18n-passwall[^ ]*|xray-core'
     # forbidden+='|smartdns|luci-app-smartdns|luci-i18n-smartdns[^ ]*'
