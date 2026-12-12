@@ -134,8 +134,5 @@ jobs:
           body: |
             - 内核：Linux 6.12，ImmortalWrt 25.12-SNAPSHOT 底座，MT7992 闭源 Wi-Fi
             - 默认后台：`http://${{ inputs.lan_ip || '192.168.123.1' }}`（root，空密码）
-            - 已移除：PassWall/Xray、SmartDNS、DDNS-Go、UPnP、DiskMan、Samba4
-            - 保留依赖：dnsmasq-full、kmod-nft-tproxy/socket、kmod-tun、USB/文件系统等
-            - 已编译进：kmod-dummy（Dummy 网络设备）
             - 校验：verify-firmware.sh 6.12 通过
           files: release_files/*
